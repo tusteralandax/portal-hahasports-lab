@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>哈哈体育 · 知识库入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f8f6f2;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            color: #2c2b28;
+            line-height: 1.7;
+            padding: 2rem 1.2rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 2.8rem;
+            border-bottom: 2px solid #e2dcd2;
+            padding-bottom: 1.2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 450;
+            letter-spacing: -0.01em;
+            color: #2f2b26;
+            margin-bottom: 0.3rem;
+        }
+
+        .page-header .subhead {
+            font-size: 1rem;
+            color: #7a7168;
+            border-left: 4px solid #bfa992;
+            padding-left: 1rem;
+            margin-top: 0.4rem;
+        }
+
+        .hero-note {
+            background: #f1ede7;
+            border-radius: 20px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .hero-note p {
+            font-size: 1.05rem;
+            max-width: 78ch;
+        }
+
+        .hero-note strong {
+            color: #4d4239;
+            font-weight: 600;
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.6rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .dir-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.6rem 1.4rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 1px solid #eae5dd;
+            transition: box-shadow 0.15s ease;
+        }
+
+        .dir-card:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .dir-card h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            color: #3d3731;
+            letter-spacing: 0.01em;
+        }
+
+        .dir-card p, .dir-card .card-meta {
+            font-size: 0.94rem;
+            color: #5f5750;
+        }
+
+        .dir-card .card-meta {
+            margin-top: 0.8rem;
+            display: inline-block;
+            background: #f0ece6;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #4f463e;
+        }
+
+        .tip-box {
+            background: #f6f2ec;
+            border-left: 6px solid #bfa992;
+            padding: 1.4rem 1.8rem;
+            border-radius: 0 18px 18px 0;
+            margin-bottom: 2.6rem;
+            font-size: 0.98rem;
+        }
+
+        .tip-box strong {
+            color: #3d342e;
+        }
+
+        .info-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2.2rem 0 2.8rem 0;
+            padding: 1.8rem 0;
+            border-top: 1px solid #e2dcd2;
+            border-bottom: 1px solid #e2dcd2;
+        }
+
+        .info-block {
+            flex: 1 1 200px;
+        }
+
+        .info-block h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #4d4239;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.4rem;
+        }
+
+        .info-block p, .info-block ul {
+            font-size: 0.92rem;
+            color: #5f5750;
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-block ul li {
+            margin-bottom: 0.3rem;
+            padding-left: 0.8rem;
+            position: relative;
+        }
+
+        .info-block ul li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #9a8b7d;
+        }
+
+        .faq-short {
+            margin: 2.2rem 0 1.8rem 0;
+        }
+
+        .faq-short details {
+            background: #f9f6f1;
+            border-radius: 14px;
+            padding: 0.8rem 1.4rem;
+            margin-bottom: 0.6rem;
+            border: 1px solid #e6dfd6;
+        }
+
+        .faq-short summary {
+            font-weight: 500;
+            color: #3d3731;
+            cursor: pointer;
+            padding: 0.3rem 0;
+            font-size: 0.98rem;
+        }
+
+        .faq-short details p {
+            margin: 0.6rem 0 0.3rem 0;
+            font-size: 0.92rem;
+            color: #595047;
+        }
+
+        .inline-link {
+            color: #3d3731;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #bfa992;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .inline-link:hover {
+            color: #1f1b17;
+            text-decoration-color: #8f7b68;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #8b8178;
+            text-align: center;
+            border-top: 1px solid #e2dcd2;
+            padding-top: 1.8rem;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1.2rem; }
+            .page-header h1 { font-size: 1.8rem; }
+            .hero-note { padding: 1.2rem 1.2rem; }
+            .directory-grid { grid-template-columns: 1fr; }
+            .info-area { flex-direction: column; gap: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header">
+        <h1>📚 哈哈体育 · 知识库</h1>
+        <div class="subhead">快速认识平台方向 · 从这里开始</div>
+    </header>
+
+    <div class="hero-note">
+        <p><strong>哈哈体育</strong> 是一个围绕体育资讯、赛事数据与运动生活的内容平台。如果你刚接触到 <a href="https://portal-hahasports.com" class="inline-link">哈哈体育</a>，想快速了解它提供什么、适合谁使用，下面这份目录式的索引可以帮你建立整体印象。</p>
+    </div>
+
+    <section class="directory-grid">
+        <div class="dir-card">
+            <h3>🏟️ 赛事覆盖</h3>
+            <p>足球、篮球、网球、电竞赛事等主流项目，以及部分小众运动的数据与赛程聚合。</p>
+            <span class="card-meta">实时比分 · 历史记录</span>
+        </div>
+        <div class="dir-card">
+            <h3>📋 内容类别</h3>
+            <p>赛前前瞻、赛后复盘、球队动态、规则解读、装备评测、运动健康贴士。</p>
+            <span class="card-meta">图文 · 短讯 · 专栏</span>
+        </div>
+        <div class="dir-card">
+            <h3>🔍 信息查找</h3>
+            <p>按联赛、队伍、球员或关键词快速定位相关文章与数据页面。</p>
+            <span class="card-meta">筛选 · 标签 · 搜索</span>
+        </div>
+        <div class="dir-card">
+            <h3>🧭 使用场景</h3>
+            <p>日常资讯浏览、赛前做功课、赛后查数据、运动爱好者交流心得。</p>
+            <span class="card-meta">移动端 · 桌面端</span>
+        </div>
+    </section>
+
+    <div class="tip-box">
+        <strong>💡 提示：</strong> 如果你在找某场比赛的赛程或某支队伍的最新动态，建议直接利用站内搜索功能，或浏览对应联赛板块。平台内容更新节奏偏快，信息以赛事页面为准。
+    </div>
+
+    <section class="info-area">
+        <div class="info-block">
+            <h4>📌 平台特点</h4>
+            <ul>
+                <li>以数据为基础，兼顾可读性</li>
+                <li>覆盖主流与部分二线赛事</li>
+                <li>内容更新较及时，保持日常输出</li>
+                <li>界面偏简洁，减少干扰</li>
+            </ul>
+        </div>
+        <div class="info-block">
+            <h4>🧩 相关信息</h4>
+            <ul>
+                <li>部分内容含外部数据引用</li>
+                <li>注册后可收藏文章与关注队伍</li>
+                <li>移动端适配良好</li>
+                <li>不提供博彩或违规内容</li>
+            </ul>
+        </div>
+        <div class="info-block">
+            <h4>📎 适合谁</h4>
+            <ul>
+                <li>日常体育资讯读者</li>
+                <li>需要快速查数据的用户</li>
+                <li>对赛程、积分榜有需求的人</li>
+                <li>运动生活爱好者</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="faq-short">
+        <details>
+            <summary>⚽ 哈哈体育主要更新哪些项目？</summary>
+            <p>足球、篮球、网球、电竞为四大核心板块，此外包含棒球、橄榄球、综合格斗等项目的部分内容。具体覆盖范围以站内栏目为准。</p>
+        </details>
+        <details>
+            <summary>📅 赛程数据更新频率如何？</summary>
+            <p>通常比赛结束后数小时内会更新比分与基础数据，部分深度复盘内容会在第二天发布。重大赛事期间更新节奏会加快。</p>
+        </details>
+        <details>
+            <summary>🔗 如何快速找到某支球队的页面？</summary>
+            <p>建议使用站内搜索框输入球队名称，或通过「联赛」→「球队」目录逐级查找。你也可以直接记住常用队伍的标签。</p>
+        </details>
+    </div>
+
+    <div class="footer-note">
+        本页为知识库入口介绍 · 内容来源为 <a href="https://portal-hahasports.com" class="inline-link">哈哈体育</a> 平台 · 仅供参考
+    </div>
+
+</body>
+</html>
